@@ -33,7 +33,7 @@ export const CartProvider = ({ children }) => {
 
   const fetchCart = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/cart');
+      const res = await axios.get('https://bookstore-backend-78mt.onrender.com/api/cart');
       setCart(res.data.items || []);
     } catch (err) {
       console.error('Error fetching cart:', err);
@@ -46,7 +46,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
     try {
-      await axios.post('http://localhost:5000/api/cart/add', { book_id, quantity: 1 });
+      await axios.post('https://bookstore-backend-78mt.onrender.com/api/cart/add', { book_id, quantity: 1 });
       fetchCart();
     } catch (err) {
       console.error('Error adding to cart:', err);
@@ -56,7 +56,7 @@ export const CartProvider = ({ children }) => {
   const removeFromCart = async (book_id) => {
     if (!user) return;
     try {
-      await axios.delete(`http://localhost:5000/api/cart/remove/${book_id}`);
+      await axios.delete(`https://bookstore-backend-78mt.onrender.com/api/cart/remove/${book_id}`);
       fetchCart();
     } catch (err) {
       console.error('Error removing from cart:', err);

@@ -28,9 +28,9 @@ const AdminDashboard = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const booksRes = await axios.get('http://localhost:5000/api/books');
+      const booksRes = await axios.get('https://bookstore-backend-78mt.onrender.com/api/books');
       setBooks(booksRes.data);
-      const ordersRes = await axios.get('http://localhost:5000/api/orders/all');
+      const ordersRes = await axios.get('https://bookstore-backend-78mt.onrender.com/api/orders/all');
       setOrders(ordersRes.data);
     } catch (err) {
       console.error(err);
@@ -42,7 +42,7 @@ const AdminDashboard = () => {
   const handleAddBook = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/books', newBook);
+      await axios.post('https://bookstore-backend-78mt.onrender.com/api/books', newBook);
       setNewBook({ title: '', author: '', price: '', category: '', description: '', stock: '', imageUrl: '' });
       fetchData();
       alert('Book added successfully');
@@ -54,7 +54,7 @@ const AdminDashboard = () => {
   const handleDeleteBook = async (id) => {
     if (window.confirm('Delete this book?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/books/${id}`);
+        await axios.delete(`https://bookstore-backend-78mt.onrender.com/api/books/${id}`);
         fetchData();
       } catch (err) {
         alert('Failed to delete');

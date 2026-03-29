@@ -9,7 +9,7 @@ const Home = () => {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/books');
+        const res = await axios.get('https://bookstore-backend-78mt.onrender.com/api/books');
         // Just take the first 4 for featured
         setFeaturedBooks(res.data.slice(0, 4));
       } catch (err) {

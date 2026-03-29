@@ -19,7 +19,7 @@ const BookCatalog = () => {
   const fetchBooks = async () => {
     setLoading(true);
     try {
-      let url = 'http://localhost:5000/api/books';
+      let url = 'https://bookstore-backend-78mt.onrender.com/api/books';
       const params = new URLSearchParams();
       if (searchTerm) params.append('search', searchTerm);
       if (categoryFilter) params.append('category', categoryFilter);

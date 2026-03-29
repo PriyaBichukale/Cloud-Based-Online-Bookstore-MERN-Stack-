@@ -25,7 +25,7 @@ const OrderPage = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/orders');
+      const res = await axios.get('https://bookstore-backend-78mt.onrender.com/api/orders');
       setOrders(res.data);
     } catch (err) {
       console.error('Error fetching orders:', err);
@@ -38,13 +38,13 @@ const OrderPage = () => {
     if (cart.length === 0) return;
     setPlacingOrder(true);
     try {
-      await axios.post('http://localhost:5000/api/orders', {
+      await axios.post('https://bookstore-backend-78mt.onrender.com/api/orders', {
         items: cart.map(item => ({ book_id: item.book_id._id, quantity: item.quantity })),
         total_price: cartTotal
       });
       // Clear the cart in backend
       for (const item of cart) {
-        await axios.delete(`http://localhost:5000/api/cart/remove/${item.book_id._id}`);
+        await axios.delete(`https://bookstore-backend-78mt.onrender.com/api/cart/remove/${item.book_id._id}`);
       }
       clearCart();
       setOrderSuccess(true);

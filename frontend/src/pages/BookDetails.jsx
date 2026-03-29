@@ -19,7 +19,7 @@ const BookDetails = () => {
   useEffect(() => {
     const fetchBook = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/books/${id}`);
+        const res = await axios.get(`https://bookstore-backend-78mt.onrender.com/api/books/${id}`);
         setBook(res.data);
       } catch (err) {
         console.error('Error fetching book details', err);
